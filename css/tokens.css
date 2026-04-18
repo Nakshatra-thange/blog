@@ -1,0 +1,41 @@
+/* ── DESIGN TOKENS ── */
+
+/* Light theme */
+[data-theme="light"] {
+  --bg:     #f8f8f6;
+  --bg-2:   #f0f0ec;
+  --bg-3:   #e8e8e2;
+  --text-1: #0d0d0b;
+  --text-2: #2a2a26;
+  --text-3: #5a5a54;
+  --text-4: #8a8a82;
+  --text-5: #b8b8b0;
+  --line:   #e0e0d8;
+  --line-2: #c8c8c0;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+  --bg:     #0d0d0b;
+  --bg-2:   #161614;
+  --bg-3:   #1e1e1a;
+  --text-1: #f0f0ec;
+  --text-2: #d8d8d0;
+  --text-3: #9a9a90;
+  --text-4: #6a6a62;
+  --text-5: #3a3a34;
+  --line:   #2a2a24;
+  --line-2: #3a3a34;
+}
+
+:root {
+  --serif:      'Space Mono', monospace;
+  --sans:       'Space Grotesk', system-ui, sans-serif;
+  --mono:       'IBM Plex Mono', monospace;
+
+  --ease-expo:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-back:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --container:  740px;
+  --nav-h:      50px;
+}

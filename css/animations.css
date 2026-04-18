@@ -1,0 +1,42 @@
+/* ── PAGE TRANSITION ── */
+.page.active {
+  animation: fadeUp 0.45s var(--ease-expo) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── STAGGERED POST CARDS ── */
+/* Applied via JS inline style: animation-delay */
+.post-item {
+  animation: fadeUp 0.45s var(--ease-expo) both;
+}
+
+/* ── HERO STAGGER ── */
+.eyebrow     { animation: fadeUp 0.6s 0.05s var(--ease-expo) both; }
+.hero-title  { animation: fadeUp 0.65s 0.10s var(--ease-expo) both; }
+.hero-title-2{ animation: fadeUp 0.65s 0.15s var(--ease-expo) both; }
+.hero-desc   { animation: fadeUp 0.65s 0.20s var(--ease-expo) both; }
+.hero-meta   { animation: fadeUp 0.65s 0.25s var(--ease-expo) both; }
+
+/* ── TECH PAGE STAGGER ── */
+.page-tech-active .tech-title    { animation: fadeUp 0.55s 0.05s var(--ease-expo) both; }
+.page-tech-active .tech-subtitle { animation: fadeUp 0.55s 0.10s var(--ease-expo) both; }
+.page-tech-active .filter-row    { animation: fadeUp 0.55s 0.15s var(--ease-expo) both; }
+
+/* ── TOPIC CARD HOVER TRANSITIONS ── */
+.topic-card { transition: background 0.25s; }
+
+/* ── FILTER BUTTON ── */
+.filter-btn { transition: color 0.2s, border-color 0.2s; }
+
+/* ── NAV UNDERLINE ── */
+.nav-link::after { transition: width 0.3s var(--ease-expo); }
+
+/* ── BLOG BACK ARROW ── */
+.blog-back svg { transition: transform 0.2s var(--ease-expo); }
+
+/* ── STACK TAGS ── */
+.stack-tag { transition: background 0.18s, color 0.18s, border-color 0.18s; }

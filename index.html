@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Independent writing on Solana architecture, distributed systems, cryptographic protocols, and onchain infrastructure." />
+  <meta property="og:title" content="_null.eth — Solana & Tech Blog" />
+  <meta property="og:description" content="Deep dives on Solana internals, DeFi, and systems programming." />
+  <meta property="og:type" content="website" />
+  <title>_null.eth</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- Custom cursor -->
+  <div class="cursor" id="cur"></div>
+  <div class="cursor-ring" id="curRing"></div>
+
+  <!-- Scroll progress -->
+  <div class="scroll-line" id="scrollLine"></div>
+
+  <!-- ── NAV ── -->
+  <nav id="nav">
+    <div class="nav-logo" onclick="goTo('home')">_null<span>.eth</span></div>
+    <div class="nav-right">
+      <div class="nav-links">
+        <span class="nav-link active" id="nl-home"  onclick="goTo('home')">home</span>
+        <span class="nav-link"        id="nl-tech"  onclick="goTo('tech')">writing</span>
+        <span class="nav-link"        id="nl-about" onclick="goTo('about')">about</span>
+      </div>
+      <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle theme">
+        <div class="theme-toggle-knob"></div>
+        <span class="theme-toggle-icon icon-sun">☀</span>
+        <span class="theme-toggle-icon icon-moon">◗</span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── HOME ── -->
+  <div class="page active" id="page-home">
+    <div class="container">
+
+      <div class="home-hero">
+        <div class="eyebrow">Est. 2024 &nbsp;·&nbsp; Raipur, India &nbsp;·&nbsp; v0.1.0</div>
+        <div class="hero-title">Solana internals,</div>
+        <div class="hero-title-2">demystified.</div>
+        <p class="hero-desc">
+          Independent writing on Solana architecture, distributed systems,
+          cryptographic protocols, and the infrastructure shaping onchain compute.
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Focus</span>
+            <span class="hero-meta-value">Solana · DeFi · Systems</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Format</span>
+            <span class="hero-meta-value">Deep dives · Essays</span>
+          </div>
+          <div class="hero-meta-item">
+            <span class="hero-meta-label">Cadence</span>
+            <span class="hero-meta-value">When it matters</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-title">Recent</span>
+        <span class="section-action" onclick="goTo('tech')">all posts →</span>
+      </div>
+      <div class="post-list" id="home-posts"></div>
+
+      <div class="section-header" style="padding-top:52px">
+        <span class="section-title">Topics</span>
+      </div>
+      <div class="topics-grid" id="topics-grid"></div>
+
+      <footer>
+        <div class="footer-left">© 2024 _null.eth — all rights reserved</div>
+        <div class="footer-links">
+          <a class="footer-link" href="https://twitter.com/" target="_blank">twitter</a>
+          <a class="footer-link" href="https://github.com/"  target="_blank">github</a>
+          <a class="footer-link" href="/rss.xml">rss</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ── WRITING / TECH ── -->
+  <div class="page" id="page-tech">
+    <div class="container">
+
+      <div class="tech-header">
+        <div class="tech-title">Writing</div>
+        <div class="tech-subtitle">// long-form on solana · distributed systems · crypto protocols</div>
+      </div>
+
+      <div class="filter-row" id="filter-row">
+        <button class="filter-btn active" onclick="setFilter(this,'all')">All</button>
+        <button class="filter-btn" onclick="setFilter(this,'Solana')">Solana</button>
+        <button class="filter-btn" onclick="setFilter(this,'DeFi')">DeFi</button>
+        <button class="filter-btn" onclick="setFilter(this,'Systems')">Systems</button>
+        <button class="filter-btn" onclick="setFilter(this,'Cryptography')">Cryptography</button>
+        <button class="filter-btn" onclick="setFilter(this,'Infrastructure')">Infrastructure</button>
+        <button class="filter-btn" onclick="setFilter(this,'Research')">Research</button>
+      </div>
+
+      <div class="post-list" id="tech-posts"></div>
+      <div id="empty-state" class="empty-state" style="display:none">
+        <div class="empty-heading">No posts yet</div>
+        <div class="empty-body">Posts will appear here once published.</div>
+      </div>
+
+      <footer>
+        <div class="footer-left">© 2024 _null.eth</div>
+        <div class="footer-links">
+          <a class="footer-link" href="https://twitter.com/" target="_blank">twitter</a>
+          <a class="footer-link" href="https://github.com/"  target="_blank">github</a>
+          <a class="footer-link" href="/rss.xml">rss</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ── BLOG POST ── -->
+  <div class="page" id="page-blog">
+    <div class="container">
+
+      <div class="blog-back" onclick="goBack()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M9 2L4 7L9 12" stroke="currentColor" stroke-width="1.2"
+                stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        back
+      </div>
+
+      <div class="blog-header">
+        <div class="blog-category" id="blog-category"></div>
+        <div class="blog-title"    id="blog-title"></div>
+        <div class="blog-byline">
+          <span class="blog-author"   id="blog-author"></span>
+          <span class="blog-divider">·</span>
+          <span class="blog-date"     id="blog-date"></span>
+          <span class="blog-divider">·</span>
+          <span class="blog-readtime" id="blog-readtime"></span>
+        </div>
+      </div>
+
+      <div class="blog-body" id="blog-body"></div>
+
+      <div id="blog-next" style="display:none" class="blog-next-wrap">
+        <div class="blog-next-label">next post</div>
+        <div class="post-item" id="blog-next-card" style="border-bottom:none;padding:0"></div>
+      </div>
+
+      <footer>
+        <div class="footer-left">© 2024 _null.eth</div>
+        <div class="footer-links">
+          <a class="footer-link" href="https://twitter.com/" target="_blank">twitter</a>
+          <a class="footer-link" href="https://github.com/"  target="_blank">github</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <!-- ── ABOUT ── -->
+  <div class="page" id="page-about">
+    <div class="container">
+
+      <div class="tech-header">
+        <div class="tech-title">About</div>
+        <div class="tech-subtitle">// the person behind the words</div>
+      </div>
+
+      <div class="about-strip">
+        <div class="about-inner">
+          <div>
+            <div class="about-label">Who</div>
+            <div class="about-text">
+              Independent researcher and writer focused on Solana's internals,
+              DeFi protocol design, and distributed systems. Based in Raipur, India.
+              <br><br>
+              I write when I understand something deeply enough to explain it simply —
+              or when I'm confused and need to think out loud.
+            </div>
+          </div>
+          <div>
+            <div class="about-label">Stack</div>
+            <div class="stack-list">
+              <span class="stack-tag">Rust</span>
+              <span class="stack-tag">TypeScript</span>
+              <span class="stack-tag">Solana</span>
+              <span class="stack-tag">Anchor</span>
+              <span class="stack-tag">Python</span>
+              <span class="stack-tag">Linux</span>
+              <span class="stack-tag">zk-SNARKs</span>
+              <span class="stack-tag">Helios</span>
+              <span class="stack-tag">Ethereum</span>
+              <span class="stack-tag">BPF</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-strip" style="border-bottom:none">
+        <div class="about-inner">
+          <div>
+            <div class="about-label">Philosophy</div>
+            <div class="about-text">
+              The best writing about crypto is precise, honest, and written for engineers —
+              not investors. I explain the actual mechanics, not the narrative.
+            </div>
+          </div>
+          <div>
+            <div class="about-label">Contact</div>
+            <div class="about-text">
+              Found something wrong? Want to discuss?
+              Reach out on Twitter or open an issue on GitHub.
+            </div>
+            <div class="stack-list" style="margin-top:12px">
+              <a class="stack-tag" href="https://twitter.com/" target="_blank">twitter →</a>
+              <a class="stack-tag" href="https://github.com/"  target="_blank">github →</a>
+              <a class="stack-tag" href="mailto:you@example.com">email →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <div class="footer-left">© 2024 _null.eth</div>
+        <div class="footer-links">
+          <a class="footer-link" href="https://twitter.com/" target="_blank">twitter</a>
+          <a class="footer-link" href="https://github.com/"  target="_blank">github</a>
+          <a class="footer-link" href="/rss.xml">rss</a>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <script src="js/posts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
